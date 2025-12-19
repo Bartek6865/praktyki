@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <header>
+        <h1>Calodobowa stacja paliw</h1>
+    </header>
+    <menu>
+        <a href="stacja.html"><img src="home.png"></a>
+        <a href="oblicznia.html"><img src="znak.png" alt=""></a>
+        <a href="kwerendy.txt">Pobierz dokumenty</a>
+    </menu>
+    <div id="lewy">
+        <h2>Orientacyjny koszt paliwa</h2>
+        (1-benzyna, 2-olej napedowy)<br>
+        <input type="numer" id="rodzaj"><br>
+        Ile litrow?<BR>
+        <input type="number" id="ilosc"><br>
+        <button onclick="oblicz()">Oblicz</button>
+        <p id="obliczenia"></p>
+
+        
+    </div>
+    <div id="prawy"><img src="samochod.jpg" alt="samochod"></div>
+    <footer>
+        <p>Strone opracoawl:00000000000</p>
+    </footer>
+    <script>
+        function oblicz() {
+    let rodzaj = parseInt(document.getElementById("rodzaj").value);
+    let ilosc = parseInt(document.getElementById("ilosc").value);
+    let cena;
+
+    if (rodzaj === 1) {
+        cena = 4;
+    } else if (rodzaj === 2) {
+        cena = 3.5;
+    } else {
+        cena = 0;
+    }
+
+    document.getElementById("obliczenia").innerHTML = "Koszt paliwa: " + (cena * ilosc).toFixed(2);
+}
+
+    </script>
+</body>
+</html>

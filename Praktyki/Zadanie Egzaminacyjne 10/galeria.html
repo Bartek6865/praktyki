@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <header>
+        <h2>Galeria miejsc ciekawych</h2>
+    </header>
+    <main>
+        <img src="lanzarotte.jpg" alt="galeria" id="aktywne">
+    </main>
+    <div id="lewy">
+        <h3>Przegladaj zdjecia</h3>
+        <img src="lanzarotte.jpg" alt="lanzorette" value="lanzarotte" onclick="zmiana(this)" class="img">
+        <img src="pekin.jpg" alt="pekin" value="pekin" onclick="zmiana(this)" class="img">
+        <img src="serengeti.jpg" alt="serengeti" value="serengeti" onclick="zmiana(this)" class="img">
+        <img src="wenecja.jpg" alt="wenecja" value="wenecja" onclick="zmiana(this)" class="img">
+        <img src="tajlandia.jpg" alt="tajlandia" value="tajlandia" onclick="zmiana(this)" class="img">
+    </div>
+    <div id="prawy">
+        <h3>Obrazy w naszej galerii</h3>
+        <table>
+            <tr>
+                <td>Europa</td>
+                <td>Azja</td>
+                <td>Afryka</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>2</td>
+                <td>1</td>
+            </tr>
+        </table>
+        <p>Polub nas</p>
+        <img src="icon-off.png" id="ikonka" onclick="polub()"><br>
+        <a href="https://pixabay.com">Odkryj wiecej zdjec</a>
+    </div>
+    <footer>
+        Autor:00000000000
+    </footer>
+    <script>
+        let wlaczone = false;
+        function zmiana(element) 
+        {
+            let img = element.getAttribute("value");
+            document.getElementById("aktywne").src = img + ".jpg";
+        }
+        function polub() {
+        if (wlaczone) {
+            document.getElementById("ikonka").src = "icon-off.png";
+            console.log("wylaczone");
+            wlaczone = false;
+        } 
+        else 
+        {
+            document.getElementById("ikonka").src = "icon-on.png";
+            console.log("wlaczone");
+            wlaczone = true;
+        }
+}
+    </script>
+</body>
+</html>
